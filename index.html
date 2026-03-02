@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dynamic Web Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        #contentBox {
+            margin: 20px auto;
+            padding: 20px;
+            width: 300px;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background-color: #f4f4f4;
+            transition: 0.3s ease;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: steelblue;
+            color: white;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Dynamic Web Page</h1>
+
+    <div id="contentBox">
+        <p id="text">Click a button to change this content!</p>
+    </div>
+
+    <button id="changeTextBtn">Change Text</button>
+    <button id="changeColorBtn">Change Color</button>
+    <button id="addItemBtn">Add Item</button>
+
+    <script>
+        // Select elements
+        const text = document.getElementById("text");
+        const contentBox = document.getElementById("contentBox");
+        const changeTextBtn = document.getElementById("changeTextBtn");
+        const changeColorBtn = document.getElementById("changeColorBtn");
+        const addItemBtn = document.getElementById("addItemBtn");
+
+        // Change text on click
+        changeTextBtn.addEventListener("click", function() {
+            text.textContent = "🎉 The content has been updated!";
+        });
+
+        // Change background color on click
+        changeColorBtn.addEventListener("click", function() {
+            const randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
+            contentBox.style.backgroundColor = randomColor;
+        });
+
+        // Add new list item dynamically
+        addItemBtn.addEventListener("click", function() {
+            const newItem = document.createElement("p");
+            newItem.textContent = "New dynamic content added!";
+            contentBox.appendChild(newItem);
+        });
+    </script>
+
+</body>
+</html>
